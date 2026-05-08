@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  testng.xml — Ejada Automation Framework
+  =========================================
+  Suite structure:
+    1. UI Tests  : Chrome and Firefox run in PARALLEL (max 2 threads each = 4 concurrent browsers)
+    2. API Tests : Single-threaded (no browser needed)
+
+  Parallel execution tuned for optimal performance:
+    - Suite level: 2 tests in parallel (Chrome + Firefox)
+    - Each test: 2 methods in parallel (2 instances per browser)
+    - Total max browsers: 4 (2 Chrome + 2 Firefox)
+
+  Override browser at runtime:
+    mvn test -Dbrowser=firefox
+    mvn test -Dheadless=true
+-->
+<suite name="Ejada Automation Suite" parallel="tests" thread-count="2" verbose="1">
+
+    <!-- ── UI Tests ─────────────────────────────────────────────────────── -->
+    <test name="UI Tests - Chrome" parallel="methods" thread-count="2">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="com.ejada.runners.ChromeRunner"/>
+        </classes>
+    </test>
+
+    <test name="UI Tests - Firefox" parallel="methods" thread-count="2">
+        <parameter name="browser" value="firefox"/>
+        <classes>
+            <class name="com.ejada.runners.FirefoxRunner"/>
+        </classes>
+    </test>
+
+    <!-- ── API Tests ─────────────────────────────────────────────────────── -->
+    <test name="API Tests - Simple Books" preserve-order="true">
+        <classes>
+            <class name="com.ejada.api.SimpleBooksApiTest"/>
+        </classes>
+    </test>
+
+</suite>
